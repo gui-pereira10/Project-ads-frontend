@@ -3,10 +3,10 @@ export interface LancamentoRequest {
   valor: number;
   dataLancamento: string; // yyyy-MM-dd
   observacao: string | null;
-  categoriaId: number
+  categoriaId: number;
 }
 export interface LancamentoResponse extends LancamentoRequest {
   id: number;
   categoriaDescricao: string;
-  usuarioId: number
+  usuarioId: number;
 }

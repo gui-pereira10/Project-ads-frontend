@@ -12,23 +12,23 @@ import { Observable } from 'rxjs';
 })
 export class CategoriaService {
   private readonly API = `${environment.apiUrl}/categorias`;
-  
+
   constructor(private http:HttpClient){}
 
-
-  listar(): Observable <Categoria[]> {
+  listar(): Observable<Categoria[]>{
     return this.http.get<Categoria[]>(this.API);
   }
 
-  buscarPorId(id: number): Observable <Categoria> {
+  buscarPorId(id: number): Observable<Categoria> {
     return this.http.get<Categoria>(`${this.API}/${id}`);
   }
 
-  cadastrar(dados: CategoriaInput): Observable <Categoria>{
+  cadastrar(dados: CategoriaInput): Observable<Categoria> {
     return this.http.post<Categoria>(this.API,dados);
   }
 
-  atualizar(id: number, dados: CategoriaInput): Observable <Categoria> {
-      return this.http.put<Categoria>(`${this.API}/${id}`,dados);
-    }
+  atualizar(id: number, dados: CategoriaInput): Observable<Categoria> {
+    return this.http.put<Categoria>(`${this.API}/${id}`,dados);
+  }
+
 }
